@@ -1,0 +1,15 @@
+html[data-bs-theme="dark"],
+html.dark-mode,
+[data-bs-theme="dark"] body,
+body.dark-mode {
+  background-color: #07080f !important;
+  color: #e2e8f0;
+  color-scheme: dark;
+}
+
+/* Prevent background fade flash during initial page load */
+html.no-theme-transition *,
+html.no-theme-transition *::before,
+html.no-theme-transition *::after {
+  transition: none !important;
+}
