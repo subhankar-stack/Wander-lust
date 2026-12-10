@@ -6,6 +6,7 @@
   position: relative;
   border-radius: 1.25rem;
   overflow: hidden;
+  background-color: #e8eef5;
   border: 1px solid rgba(0, 0, 0, 0.1);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
@@ -15,6 +16,7 @@
   max-width: 100% !important;
   height: 380px;
   display: block;
+  background-color: #e8eef5;
 }
 
 #map .mapboxgl-map,
@@ -92,7 +94,10 @@ body.dark-mode .custom-textarea:focus {
 }
 
 [data-bs-theme="dark"] .map-container-box,
-body.dark-mode .map-container-box {
+[data-bs-theme="dark"] #map,
+body.dark-mode .map-container-box,
+body.dark-mode #map {
+  background-color: #0d101d;
   border-color: rgba(0, 245, 212, 0.35);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 245, 212, 0.18);
 }
