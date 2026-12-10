@@ -8,9 +8,14 @@
 
   const applyTheme = (theme) => {
     const isDark = theme === "dark";
-    document.documentElement.setAttribute("data-bs-theme", theme);
-    document.documentElement.classList.toggle("dark-mode", isDark);
+    const root = document.documentElement;
+
+    root.setAttribute("data-bs-theme", theme);
+    root.classList.toggle("dark-mode", isDark);
     document.body.classList.toggle("dark-mode", isDark);
+
+    root.style.backgroundColor = isDark ? "#07080f" : "";
+    root.style.colorScheme = isDark ? "dark" : "light";
 
     if (moonIcon && sunIcon) {
       moonIcon.classList.toggle("d-none", isDark);

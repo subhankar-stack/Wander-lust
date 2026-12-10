@@ -13,3 +13,12 @@ html.no-theme-transition *::before,
 html.no-theme-transition *::after {
   transition: none !important;
 }
+
+/* Sync toggle icons before JS executes */
+html[data-bs-theme="dark"] #moon-icon {
+  display: none !important;
+}
+
+html[data-bs-theme="dark"] #sun-icon {
+  display: inline-block !important;
+}
