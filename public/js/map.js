@@ -1,14 +1,5 @@
 mapboxgl.accessToken = mapToken;
 
-const isDarkTheme = () =>
-  document.documentElement.getAttribute("data-bs-theme") === "dark" ||
-  document.body.classList.contains("dark-mode");
-
-const getMapStyle = () =>
-  isDarkTheme()
-    ? "mapbox://styles/mapbox/dark-v11"
-    : "mapbox://styles/mapbox/streets-v12";
-
 // Fallback coordinates if an older listing has no saved geometry
 const coordinates =
   listings &&
@@ -20,7 +11,7 @@ const coordinates =
 
 const map = new mapboxgl.Map({
   container: "map",
-  style: getMapStyle(),
+  style: "mapbox://styles/mapbox/streets-v12",
   center: coordinates,
   zoom: 9,
 });
@@ -48,24 +39,7 @@ const popup = new mapboxgl.Popup({ offset: 25 }).setHTML(
   `<h5>${listings.title}</h5><p>Exact location provided after booking</p>`
 );
 
-let marker = new mapboxgl.Marker({ color: isDarkTheme() ? "#ff2a6d" : "#fe424d" })
+new mapboxgl.Marker({ color: "#fe424d" })
   .setLngLat(coordinates)
   .setPopup(popup)
   .addTo(map);
-
-// Switch Mapbox style & marker color live when toggling Bright / Dark Mode
-const themeToggleBtn = document.getElementById("theme-toggle");
-if (themeToggleBtn) {
-  themeToggleBtn.addEventListener("click", () => {
-    requestAnimationFrame(() => {
-      const dark = isDarkTheme();
-      map.setStyle(getMapStyle());
-
-      marker.remove();
-      marker = new mapboxgl.Marker({ color: dark ? "#ff2a6d" : "#fe424d" })
-        .setLngLat(coordinates)
-        .setPopup(popup)
-        .addTo(map);
-    });
-  });
-}

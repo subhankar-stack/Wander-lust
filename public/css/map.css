@@ -17,6 +17,7 @@
   height: 380px;
   display: block;
   background-color: #e8eef5;
+  color-scheme: light;
 }
 
 #map .mapboxgl-map,
@@ -24,6 +25,33 @@
 #map .mapboxgl-canvas {
   width: 100% !important;
   height: 100% !important;
+}
+
+/* Keep Mapbox popup readable even when page is in Dark Mode */
+#map .mapboxgl-popup-content {
+  background-color: #ffffff;
+  color: #1e293b;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+}
+
+#map .mapboxgl-popup-content h5 {
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+#map .mapboxgl-popup-content p {
+  color: #475569;
+  font-size: 0.82rem;
+  margin-bottom: 0;
+}
+
+#map .mapboxgl-popup-close-button {
+  color: #475569;
+  padding: 4px 8px;
 }
 
 /* =========================================
@@ -97,7 +125,7 @@ body.dark-mode .custom-textarea:focus {
 [data-bs-theme="dark"] #map,
 body.dark-mode .map-container-box,
 body.dark-mode #map {
-  background-color: #0d101d;
+  background-color: #e8eef5;
   border-color: rgba(0, 245, 212, 0.35);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 245, 212, 0.18);
 }
