@@ -89,6 +89,10 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
@@ -102,9 +106,7 @@ app.use((err, req, res, next) => {
   res.status(status).render("error.ejs", { message });
 });
 
-app.get("/", (req, res) => {
-  res.redirect("/listings");
-});
+
 
 app.listen(8080, (req, res) => {
   console.log("server listening to port 8080...");
