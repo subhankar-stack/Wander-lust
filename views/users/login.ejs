@@ -1,0 +1,72 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="row mt-5 mb-5">
+  <div class="col-md-6 offset-md-3 col-lg-4 offset-lg-4">
+    <div class="custom-panel p-4 p-md-5">
+      <div class="text-center mb-4">
+        <span class="brand-icon mb-3">
+          <i class="fa-solid fa-location-arrow"></i>
+        </span>
+        <h3 class="section-heading mb-1">Welcome Back</h3>
+        <p class="listing-subtitle mb-0">Login to your Wanderlust account</p>
+      </div>
+
+      <form action="/login" method="POST" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label fw-semibold custom-label"
+            >Username</label
+          >
+          <input
+            name="username"
+            id="username"
+            type="text"
+            class="form-control custom-input"
+            placeholder="Enter your username"
+            required
+          />
+          <div class="invalid-feedback">Please enter your username.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label fw-semibold custom-label"
+            >Password</label
+          >
+          <div class="position-relative password-wrapper">
+            <input
+              name="password"
+              id="password"
+              type="password"
+              class="form-control custom-input password-input-field"
+              placeholder="Enter your password"
+              required
+            />
+            <button
+              type="button"
+              class="password-toggle-btn"
+              id="toggleLoginPassword"
+              aria-label="Show password"
+              title="Show password"
+            >
+              <i class="fa-solid fa-eye" id="toggleLoginPasswordIcon"></i>
+            </button>
+          </div>
+          <div class="invalid-feedback">Please enter your password.</div>
+        </div>
+
+        <button class="btn pill-btn pill-btn-primary w-100">
+          <i class="fa-solid fa-right-to-bracket"></i> Login
+        </button>
+
+        <p class="text-center listing-subtitle mt-3 mb-0">
+          Don't have an account?
+          <a
+            href="/signup"
+            class="fw-semibold text-decoration-none"
+            style="color: #ff1e56"
+            >Sign Up</a
+          >
+        </p>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,153 @@
+<% layout('layouts/boilerplate') -%>
+
+  <div class="mt-4 mb-5">
+    <!-- Backdrop for Slide-Out Sidebar -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Slide-Out Category Sidebar Drawer -->
+    <aside class="category-drawer" id="categoryDrawer" aria-hidden="true">
+      <div class="drawer-header d-flex align-items-center justify-content-between mb-3 px-2">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fa-solid fa-sliders drawer-header-icon"></i>
+          <span class="sidebar-title mb-0">Categories</span>
+        </div>
+        <button type="button" class="drawer-close-btn" id="closeSidebarBtn" aria-label="Close categories">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="category-sidebar-list" id="categoryBar">
+        <button type="button" class="category-pill-item active" data-category="all">
+          <i class="fa-solid fa-table-cells-large"></i>
+          <span>All</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="trending">
+          <i class="fa-solid fa-fire"></i>
+          <span>Trending</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="home">
+          <i class="fa-solid fa-house"></i>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="rooms">
+          <i class="fa-solid fa-bed"></i>
+          <span>Rooms</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="mountains">
+          <i class="fa-solid fa-mountain-sun"></i>
+          <span>Mountains</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="beachfront">
+          <i class="fa-solid fa-umbrella-beach"></i>
+          <span>Beachfront</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="swimming-pool">
+          <i class="fa-solid fa-person-swimming"></i>
+          <span>Swimming Pool</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="cabins">
+          <i class="fa-solid fa-tree"></i>
+          <span>Cabins</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="camping">
+          <i class="fa-solid fa-campground"></i>
+          <span>Camping</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="castles">
+          <i class="fa-brands fa-fort-awesome"></i>
+          <span>Castles</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="farms">
+          <i class="fa-solid fa-cow"></i>
+          <span>Farms</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="arctic">
+          <i class="fa-regular fa-snowflake"></i>
+          <span>Arctic</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="dining">
+          <i class="fa-solid fa-utensils"></i>
+          <span>Dining</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="services">
+          <i class="fa-solid fa-bell-concierge"></i>
+          <span>Services</span>
+        </button>
+
+        <button type="button" class="category-pill-item" data-category="experience">
+          <i class="fa-regular fa-compass"></i>
+          <span>Experience</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Header with Sidebar Toggle Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div>
+        <h2 class="section-heading mb-1">Explore Stays</h2>
+        <p class="listing-subtitle mb-0">Discover curated homes, villas, and unique getaways</p>
+      </div>
+
+      <button type="button" class="btn pill-btn pill-btn-ghost category-trigger-btn" id="openSidebarBtn">
+        <i class="fa-solid fa-sliders"></i>
+        <span>Categories</span>
+        <span class="active-filter-badge" id="activeCategoryLabel">All</span>
+      </button>
+    </div>
+
+    <!-- Full-Width Listings Grid -->
+    <div class="row row-cols-xl-4 row-cols-lg-3 row-cols-md-2 row-cols-1 g-4" id="listingsGrid">
+      <% for (let listing of allListings) { %>
+        <div class="col listing-col"
+          data-category="<%= Array.isArray(listing.category) ? listing.category.join(',').toLowerCase() : (listing.category || '').toLowerCase() %>"
+          data-title="<%= listing.title.toLowerCase() %>" data-desc="<%= (listing.description || '').toLowerCase() %>"
+          data-location="<%= `${listing.location} ${listing.country}`.toLowerCase() %>">
+          <a href="/listings/<%= listing._id %>" class="listing-link">
+            <div class="card h-100 listing-card custom-index-card">
+              <div class="index-img-wrapper">
+                <img src="<%= listing.image.url %>" class="card-img-top index-card-img" alt="<%= listing.title %>" />
+                <span class="index-location-badge">
+                  <i class="fa-solid fa-location-dot me-1"></i>
+                  <%= listing.location %>
+                </span>
+              </div>
+
+              <div class="card-body p-3 d-flex flex-column justify-content-between">
+                <div>
+                  <h6 class="index-card-title mb-1">
+                    <%= listing.title %>
+                  </h6>
+                  <p class="index-card-country mb-2">
+                    <%= listing.country %>
+                  </p>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-2 index-card-footer">
+                  <span class="index-price">
+                    &#8377;<%= listing.price.toLocaleString("en-IN") %>
+                      <small class="index-price-unit">/ night</small>
+                  </span>
+                  <span class="index-view-pill">
+                    View <i class="fa-solid fa-arrow-right ms-1"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <% } %>
+    </div>
+  </div>

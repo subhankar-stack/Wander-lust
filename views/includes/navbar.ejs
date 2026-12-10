@@ -1,0 +1,216 @@
+<!-- =========================================
+     TOP NAVBAR (Desktop Full Bar + Mobile Floating Search Capsule)
+     ========================================= -->
+<nav class="navbar navbar-expand-md sticky-top custom-navbar">
+  <div class="container-fluid px-3 px-md-4">
+    <!-- Brand Logo (Icon-only on Phone to maximize Search width; Icon + Text on Tablet/Laptop) -->
+    <a class="navbar-brand d-flex align-items-center gap-2 flex-shrink-0 order-1" href="/listings" aria-label="Wanderlust Home">
+      <span class="brand-icon">
+        <i class="fa-solid fa-location-arrow"></i>
+      </span>
+      <span class="brand-name d-none d-md-inline">Wanderlust</span>
+    </a>
+
+    <!-- Desktop Left Link -->
+    <div class="navbar-nav d-none d-md-flex ms-md-2 ms-lg-3 flex-shrink-0 order-md-2">
+      <a class="nav-link custom-nav-link text-nowrap" href="/listings">Explore</a>
+    </div>
+
+    <!-- Center Search Pill (Always Visible on Phone, Tablet & Laptop) -->
+    <form class="navbar-search-form order-2 order-md-3 mx-md-auto" action="/listings" method="GET" role="search"
+      id="navbarSearchForm">
+      <div class="navbar-search-pill">
+        <i class="fa-solid fa-magnifying-glass search-leading-icon"></i>
+        <input type="search" name="q" id="navbarSearchInput" class="navbar-search-input"
+          placeholder="Search stays, cities, countries..."
+          value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>" aria-label="Search destinations" />
+        <button type="button" class="search-clear-btn d-none" id="clearSearchBtn" aria-label="Clear search"
+          title="Clear">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <button type="submit" class="navbar-search-submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass d-inline d-lg-none"></i>
+          <span class="d-none d-lg-inline">Search</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Desktop Right Links + Shared Theme Toggle -->
+    <div class="d-flex align-items-center gap-2 flex-shrink-0 order-3 order-md-4 ms-md-auto">
+      <a class="nav-link custom-nav-link text-nowrap d-none d-md-inline-flex" href="/listings/new">
+        Add new Listing
+      </a>
+
+      <!-- Theme Toggle Button (Shared across Mobile & Desktop — Single DOM ID) -->
+      <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Toggle theme" title="Switch theme">
+        <svg id="moon-icon" class="theme-svg" xmlns="http://www.w3.org/2000/svg" width="19" height="19"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <svg id="sun-icon" class="theme-svg d-none" xmlns="http://www.w3.org/2000/svg" width="19" height="19"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+      </button>
+
+      <!-- Desktop Auth / Account Pill (Hidden on Phone — Handled by Bottom Dock) -->
+      <div class="d-none d-md-flex align-items-center gap-2">
+        <% if (!currentUser) { %>
+          <a class="nav-link pill-btn pill-btn-ghost" href="/signup">Sign Up</a>
+          <a class="nav-link pill-btn pill-btn-primary" href="/login">Login</a>
+        <% } else { %>
+          <div class="nav-item dropdown">
+            <button class="user-account-pill dropdown-toggle" type="button" id="userAccountMenu"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <% if (currentUser.avatar && currentUser.avatar.url) { %>
+                <img src="<%= currentUser.avatar.url %>" alt="<%= currentUser.username %>" class="user-avatar-img" />
+              <% } else { %>
+                <span class="user-avatar-circle">
+                  <%= currentUser.username.charAt(0).toUpperCase() %>
+                </span>
+              <% } %>
+              <span class="user-account-name"><%= currentUser.username %></span>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end custom-account-dropdown" aria-labelledby="userAccountMenu">
+              <li class="px-3 py-2">
+                <div class="fw-bold account-dropdown-username">@<%= currentUser.username %></div>
+                <% if (currentUser.email) { %>
+                  <div class="account-dropdown-email text-truncate"><%= currentUser.email %></div>
+                <% } %>
+              </li>
+              <li><hr class="dropdown-divider custom-dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item custom-dropdown-item" href="/profile">
+                  <i class="fa-regular fa-user"></i> My Profile
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item custom-dropdown-item" href="/listings">
+                  <i class="fa-regular fa-compass"></i> Explore Stays
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item custom-dropdown-item" href="/listings/new">
+                  <i class="fa-solid fa-plus"></i> Host a Listing
+                </a>
+              </li>
+              <li><hr class="dropdown-divider custom-dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item custom-dropdown-item dropdown-logout-item" href="/logout">
+                  <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- =========================================
+     MOBILE FLOATING BOTTOM DOCK (Phones <= 767px Only)
+     ========================================= -->
+<nav class="mobile-bottom-dock d-md-none" aria-label="Mobile bottom navigation">
+  <a href="/listings" class="dock-item" data-dock-route="/listings">
+    <i class="fa-regular fa-compass dock-icon"></i>
+    <span class="dock-label">Explore</span>
+  </a>
+
+  <a href="/listings/new" class="dock-item" data-dock-route="/listings/new">
+    <i class="fa-solid fa-circle-plus dock-icon"></i>
+    <span class="dock-label">Host</span>
+  </a>
+
+  <button type="button" class="dock-item dock-account-btn" id="openMobileAccountSheet"
+    data-dock-route="/profile" aria-haspopup="dialog" aria-controls="mobileAccountSheet">
+    <% if (currentUser) { %>
+      <% if (currentUser.avatar && currentUser.avatar.url) { %>
+        <img src="<%= currentUser.avatar.url %>" alt="<%= currentUser.username %>" class="dock-avatar-img" />
+      <% } else { %>
+        <span class="dock-avatar-circle"><%= currentUser.username.charAt(0).toUpperCase() %></span>
+      <% } %>
+      <span class="dock-label">Profile</span>
+    <% } else { %>
+      <i class="fa-regular fa-circle-user dock-icon"></i>
+      <span class="dock-label">Account</span>
+    <% } %>
+  </button>
+</nav>
+
+<!-- =========================================
+     MOBILE SLIDE-UP ACCOUNT SHEET (Phones <= 767px Only)
+     ========================================= -->
+<div class="mobile-sheet-backdrop d-md-none" id="mobileSheetBackdrop"></div>
+
+<div class="mobile-account-sheet d-md-none" id="mobileAccountSheet" role="dialog" aria-modal="true"
+  aria-label="Account menu">
+  <div class="sheet-handle-bar"></div>
+
+  <% if (currentUser) { %>
+    <div class="d-flex align-items-center justify-content-between mb-3 pb-3 sheet-header-border">
+      <div class="d-flex align-items-center gap-3 text-truncate">
+        <% if (currentUser.avatar && currentUser.avatar.url) { %>
+          <img src="<%= currentUser.avatar.url %>" alt="<%= currentUser.username %>" class="sheet-avatar-img" />
+        <% } else { %>
+          <span class="sheet-avatar-circle"><%= currentUser.username.charAt(0).toUpperCase() %></span>
+        <% } %>
+        <div class="text-truncate">
+          <div class="fw-bold account-dropdown-username text-truncate">@<%= currentUser.username %></div>
+          <% if (currentUser.email) { %>
+            <div class="account-dropdown-email text-truncate"><%= currentUser.email %></div>
+          <% } %>
+        </div>
+      </div>
+
+      <button type="button" class="sheet-close-btn" id="closeMobileAccountSheet" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="d-flex flex-column gap-2">
+      <a href="/profile" class="sheet-action-link">
+        <i class="fa-regular fa-user"></i>
+        <span>My Profile</span>
+      </a>
+      <a href="/listings" class="sheet-action-link">
+        <i class="fa-regular fa-compass"></i>
+        <span>Explore Stays</span>
+      </a>
+      <a href="/listings/new" class="sheet-action-link">
+        <i class="fa-solid fa-plus"></i>
+        <span>Host a Listing</span>
+      </a>
+      <a href="/logout" class="sheet-action-link sheet-logout-link mt-1">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  <% } else { %>
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div>
+        <div class="fw-bold account-dropdown-username">Welcome to Wanderlust</div>
+        <div class="account-dropdown-email">Sign in to book stays or host your space</div>
+      </div>
+      <button type="button" class="sheet-close-btn" id="closeMobileAccountSheet" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="mobile-auth-grid">
+      <a href="/signup" class="pill-btn pill-btn-ghost">Sign Up</a>
+      <a href="/login" class="pill-btn pill-btn-primary">Login</a>
+    </div>
+  <% } %>
+</div>

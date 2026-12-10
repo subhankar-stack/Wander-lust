@@ -1,0 +1,168 @@
+/* =========================================
+   FOOTER (BRIGHT & NEON DARK MODE)
+   ========================================= */
+footer {
+  width: 100%;
+  margin-top: auto;
+}
+
+.f-info {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 7.5rem !important;
+  padding: 1.75rem 1rem !important;
+  text-align: center !important;
+  background-color: #f8fafc;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  color: #475569;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.f-info-socials,
+.f-info-brand,
+.f-info-links {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.f-info-socials {
+  gap: 1.25rem;
+}
+
+.f-info-socials a {
+  color: #1e293b !important;
+  font-size: 1.45rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+
+.f-info-socials a:hover {
+  color: #ff1e56 !important;
+  transform: translateY(-2px);
+}
+
+.f-info-brand {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #334155 !important;
+}
+
+.f-info-links {
+  gap: 1.25rem;
+}
+
+.f-info-links a {
+  text-decoration: none;
+  color: #475569 !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.f-info-links a:hover {
+  color: #ff1e56 !important;
+  text-decoration: underline;
+}
+
+/* =========================================
+   NEON DARK MODE OVERRIDES FOR FOOTER
+   ========================================= */
+[data-bs-theme="dark"] .f-info,
+body.dark-mode .f-info {
+  background-color: #07080f !important;
+  border-top: 1px solid rgba(0, 245, 212, 0.22) !important;
+  box-shadow: 0 -4px 24px rgba(0, 245, 212, 0.06);
+  color: #94a3b8 !important;
+}
+
+[data-bs-theme="dark"] .f-info-socials a,
+body.dark-mode .f-info-socials a {
+  color: #cbd5e1 !important;
+}
+
+[data-bs-theme="dark"] .f-info-socials a:hover,
+body.dark-mode .f-info-socials a:hover {
+  color: #00f5d4 !important;
+  filter: drop-shadow(0 0 8px rgba(0, 245, 212, 0.75));
+}
+
+[data-bs-theme="dark"] .f-info-brand,
+body.dark-mode .f-info-brand {
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .f-info-links a,
+body.dark-mode .f-info-links a {
+  color: #94a3b8 !important;
+}
+
+[data-bs-theme="dark"] .f-info-links a:hover,
+body.dark-mode .f-info-links a:hover {
+  color: #ff1e56 !important;
+  text-shadow: 0 0 8px rgba(255, 30, 86, 0.55);
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (FOOTER)
+   ========================================= */
+
+/* Mobile Devices (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .f-info {
+    min-height: 6.5rem !important;
+    padding: 1.35rem 0.85rem !important;
+    gap: 0.6rem !important;
+  }
+
+  .f-info-socials {
+    gap: 1.1rem;
+  }
+
+  .f-info-socials a {
+    font-size: 1.3rem;
+  }
+
+  .f-info-brand {
+    font-size: 0.88rem;
+  }
+
+  .f-info-links {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .f-info-links a {
+    font-size: 0.86rem;
+  }
+}
+
+/* Extra Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  .f-info {
+    padding: 1.15rem 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .f-info-socials a {
+    font-size: 1.2rem;
+  }
+
+  .f-info-brand {
+    font-size: 0.83rem;
+  }
+
+  .f-info-links a {
+    font-size: 0.82rem;
+  }
+}

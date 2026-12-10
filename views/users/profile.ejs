@@ -1,0 +1,128 @@
+<% layout('layouts/boilerplate') -%>
+
+<div class="mt-4 mb-5">
+  <div class="row g-4 align-items-start">
+    <!-- 1st: Profile Card & Avatar Upload (Full width below 1200px, left column on xl) -->
+    <div class="col-12 col-xl-4">
+      <div class="custom-panel p-4 text-center mx-auto" style="max-width: 480px;">
+        <!-- Avatar Preview Circle -->
+        <div class="profile-avatar-wrapper mx-auto mb-3">
+          <% if (user.avatar && user.avatar.url) { %>
+            <img
+              src="<%= user.avatar.url %>"
+              alt="<%= user.username %>"
+              class="profile-avatar-img"
+              id="avatarPreviewImg"
+            />
+          <% } else { %>
+            <div class="profile-avatar-fallback" id="avatarFallbackInitial">
+              <%= user.username.charAt(0).toUpperCase() %>
+            </div>
+            <img
+              src=""
+              alt="<%= user.username %>"
+              class="profile-avatar-img d-none"
+              id="avatarPreviewImg"
+            />
+          <% } %>
+
+          <label for="avatarInput" class="avatar-camera-badge" title="Choose profile photo">
+            <i class="fa-solid fa-camera"></i>
+          </label>
+        </div>
+
+        <h4 class="section-heading mb-1">@<%= user.username %></h4>
+        <p class="listing-subtitle mb-3"><%= user.email %></p>
+
+        <div class="d-flex justify-content-center gap-2 mb-4">
+          <span class="owner-badge">
+            <i class="fa-solid fa-house-user me-2"></i>
+            <%= userListings.length %> <%= userListings.length === 1 ? 'Listing' : 'Listings' %>
+          </span>
+        </div>
+
+        <hr class="custom-divider my-3" />
+
+        <!-- Avatar Upload Form -->
+        <form
+          action="/profile/avatar"
+          method="POST"
+          enctype="multipart/form-data"
+          class="text-start needs-validation"
+          id="avatarUploadForm"
+          novalidate
+        >
+          <label for="avatarInput" class="form-label fw-semibold custom-label">
+            Update Profile Picture
+          </label>
+          <input
+            type="file"
+            id="avatarInput"
+            name="avatar"
+            accept="image/*"
+            class="form-control custom-input mb-3"
+            required
+          />
+          <button type="submit" class="btn pill-btn pill-btn-primary w-100" id="saveAvatarBtn">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Save Photo
+          </button>
+        </form>
+
+        <!-- Remove Avatar Form -->
+        <% if (user.avatar && user.avatar.url) { %>
+          <form action="/profile/avatar/remove" method="POST" class="mt-2" id="avatarRemoveForm">
+            <button type="submit" class="btn pill-btn pill-btn-danger w-100" id="removeAvatarBtn">
+              <i class="fa-solid fa-trash-can"></i> Remove Photo
+            </button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- 2nd: Hosted Stays (Stacks directly below Profile Card below 1200px, right column on xl) -->
+    <div class="col-12 col-xl-8 mt-4 mt-xl-0">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <div>
+          <h4 class="section-heading mb-1">Your Hosted Stays</h4>
+          <p class="listing-subtitle mb-0">Manage the properties you have listed on Wanderlust</p>
+        </div>
+        <a href="/listings/new" class="btn pill-btn pill-btn-primary">
+          <i class="fa-solid fa-plus"></i> Add Listing
+        </a>
+      </div>
+
+      <% if (userListings.length === 0) { %>
+        <div class="custom-panel p-4 p-md-5 text-center">
+          <i class="fa-regular fa-compass fa-2x mb-3" style="color: #fe424d;"></i>
+          <h5 class="section-heading mb-2">No listings yet</h5>
+          <p class="listing-subtitle mb-3">Ready to share your space with travelers?</p>
+          <a href="/listings/new" class="btn pill-btn pill-btn-ghost">Create Your First Listing</a>
+        </div>
+      <% } else { %>
+        <div class="row row-cols-1 row-cols-md-2 g-3 g-md-4">
+          <% for (let listing of userListings) { %>
+            <div class="col">
+              <a href="/listings/<%= listing._id %>" class="listing-link">
+                <div class="card h-100 listing-card custom-index-card">
+                  <div class="index-img-wrapper" style="height: 14rem;">
+                    <img src="<%= listing.image.url %>" class="card-img-top index-card-img" alt="<%= listing.title %>" />
+                    <span class="index-location-badge">
+                      <i class="fa-solid fa-location-dot me-1"></i>
+                      <%= listing.location %>
+                    </span>
+                  </div>
+                  <div class="card-body p-3 d-flex justify-content-between align-items-center">
+                    <h6 class="index-card-title mb-0" style="max-width: 65%;"><%= listing.title %></h6>
+                    <span class="index-price">
+                      &#8377;<%= listing.price.toLocaleString("en-IN") %>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          <% } %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>

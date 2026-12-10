@@ -1,0 +1,132 @@
+<% layout('layouts/boilerplate') -%>
+
+<!-- Full-Screen Brand-Matched Submission Loader Overlay -->
+<div class="listing-loader-overlay d-none" id="listingSubmitLoader" aria-hidden="true">
+  <div class="listing-loader-card text-center">
+    <div class="wanderlust-logo-loader mx-auto mb-3">
+      <span class="loader-pulse-ring"></span>
+      <span class="loader-orbit-ring"></span>
+      <span class="loader-brand-core">
+        <i class="fa-solid fa-location-arrow"></i>
+      </span>
+    </div>
+    <h5 class="section-heading mb-1">Publishing Your Stay...</h5>
+    <p class="listing-subtitle mb-0">Uploading photos &amp; pinpointing location</p>
+  </div>
+</div>
+
+<div class="row mt-4 mb-5">
+  <div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+    <div class="custom-panel p-4 p-md-5">
+      <div class="mb-4">
+        <h3 class="section-heading mb-1">Create a New Listing</h3>
+        <p class="listing-subtitle mb-0">Share your property with travelers around the world</p>
+      </div>
+
+      <form method="POST" action="/listings" novalidate class="needs-validation" id="newListingForm" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="title" class="form-label fw-semibold custom-label">Title</label>
+          <input id="title" name="listing[title]" placeholder="Enter a catchy title" type="text" class="form-control custom-input" required />
+          <div class="valid-feedback">Title looks good!</div>
+          <div class="invalid-feedback">Please enter a catchy title.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label fw-semibold custom-label">Description</label>
+          <textarea id="description" name="listing[description]" rows="4" placeholder="Describe your place, amenities, and surroundings..." class="form-control custom-textarea" required></textarea>
+          <div class="valid-feedback">Description looks good!</div>
+          <div class="invalid-feedback">Please enter a short description.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label fw-semibold custom-label">Upload Cover Image</label>
+          <input id="image" name="listing[image]" type="file" class="form-control custom-input" required />
+          <div class="invalid-feedback">Please upload a valid listing image.</div>
+        </div>
+
+        <!-- Multi-Category Pill Selector -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold custom-label d-block">
+            Categories <small class="text-muted fw-normal">(Select one or more)</small>
+          </label>
+
+          <%
+            const categoryOptions = [
+              { value: "home", label: "Home", icon: "fa-solid fa-house" },
+              { value: "trending", label: "Trending", icon: "fa-solid fa-fire" },
+              { value: "rooms", label: "Rooms", icon: "fa-solid fa-bed" },
+              { value: "mountains", label: "Mountains", icon: "fa-solid fa-mountain-sun" },
+              { value: "beachfront", label: "Beachfront", icon: "fa-solid fa-umbrella-beach" },
+              { value: "swimming-pool", label: "Swimming Pool", icon: "fa-solid fa-person-swimming" },
+              { value: "cabins", label: "Cabins", icon: "fa-solid fa-tree" },
+              { value: "camping", label: "Camping", icon: "fa-solid fa-campground" },
+              { value: "castles", label: "Castles", icon: "fa-brands fa-fort-awesome" },
+              { value: "farms", label: "Farms", icon: "fa-solid fa-cow" },
+              { value: "arctic", label: "Arctic", icon: "fa-regular fa-snowflake" },
+              { value: "dining", label: "Dining", icon: "fa-solid fa-utensils" },
+              { value: "services", label: "Services", icon: "fa-solid fa-bell-concierge" },
+              { value: "experience", label: "Experience", icon: "fa-regular fa-compass" }
+            ];
+            const selectedCats = (typeof listings !== 'undefined' && Array.isArray(listings.category)) ? listings.category : [];
+          %>
+
+          <div class="multi-category-grid" id="categoryCheckboxGroup">
+            <% for (let cat of categoryOptions) { %>
+              <div class="category-chip-wrapper">
+                <input
+                  type="checkbox"
+                  class="btn-check category-checkbox"
+                  name="listing[category][]"
+                  id="cat-<%= cat.value %>"
+                  value="<%= cat.value %>"
+                  autocomplete="off"
+                  <%= selectedCats.includes(cat.value) ? 'checked' : '' %>
+                />
+                <label class="category-select-chip" for="cat-<%= cat.value %>">
+                  <i class="<%= cat.icon %>"></i>
+                  <span><%= cat.label %></span>
+                </label>
+              </div>
+            <% } %>
+          </div>
+
+          <div class="invalid-feedback d-none" id="categoryErrorFeedback">
+            Please select at least one category.
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label fw-semibold custom-label">Price (&#8377;)</label>
+            <input id="price" name="listing[price]" placeholder="1200" type="number" class="form-control custom-input" required />
+            <div class="valid-feedback">Price looks good!</div>
+            <div class="invalid-feedback">Please enter a valid price.</div>
+          </div>
+
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label fw-semibold custom-label">Country</label>
+            <input id="country" name="listing[country]" placeholder="e.g. India" type="text" class="form-control custom-input" required />
+            <div class="valid-feedback">Country name looks good!</div>
+            <div class="invalid-feedback">Please enter a valid country name.</div>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="location" class="form-label fw-semibold custom-label">Location</label>
+          <input id="location" name="listing[location]" placeholder="e.g. Jaipur, Rajasthan" type="text" class="form-control custom-input" required />
+          <div class="valid-feedback">Location looks good!</div>
+          <div class="invalid-feedback">Please enter a valid location.</div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3 pt-2">
+          <button type="submit" class="btn pill-btn pill-btn-primary px-4" id="addListingSubmitBtn">
+            <i class="fa-solid fa-plus"></i> Add Listing
+          </button>
+          <a href="/listings" class="btn pill-btn pill-btn-ghost px-4">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

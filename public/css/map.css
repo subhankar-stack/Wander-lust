@@ -1,0 +1,165 @@
+/* =========================================
+   MAPBOX FRAME & FULL-WIDTH CONTAINER
+   ========================================= */
+.map-container-box {
+  width: 100% !important;
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+#map {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 380px;
+  display: block;
+}
+
+#map .mapboxgl-map,
+#map .mapboxgl-canvas-container,
+#map .mapboxgl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* =========================================
+   SHOW PAGE (NEON DARK MODE OVERRIDES)
+   ========================================= */
+[data-bs-theme="dark"] .listing-show-title,
+[data-bs-theme="dark"] .section-heading,
+body.dark-mode .listing-show-title,
+body.dark-mode .section-heading {
+  color: #f8fafc;
+  text-shadow: 0 0 12px rgba(0, 245, 212, 0.3);
+}
+
+[data-bs-theme="dark"] .listing-subtitle,
+body.dark-mode .listing-subtitle {
+  color: #00f5d4;
+}
+
+[data-bs-theme="dark"] .custom-show-card,
+[data-bs-theme="dark"] .custom-panel,
+[data-bs-theme="dark"] .custom-review-card,
+body.dark-mode .custom-show-card,
+body.dark-mode .custom-panel,
+body.dark-mode .custom-review-card {
+  background-color: #0d101d;
+  border-color: rgba(0, 245, 212, 0.22) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 245, 212, 0.1);
+}
+
+[data-bs-theme="dark"] .owner-badge,
+body.dark-mode .owner-badge {
+  background-color: rgba(0, 245, 212, 0.1);
+  border: 1px solid rgba(0, 245, 212, 0.3);
+  color: #00f5d4;
+}
+
+[data-bs-theme="dark"] .price-pill,
+body.dark-mode .price-pill {
+  background-color: rgba(255, 42, 109, 0.14);
+  border: 1px solid rgba(255, 42, 109, 0.45);
+  color: #ff2a6d;
+  box-shadow: 0 0 12px rgba(255, 42, 109, 0.25);
+}
+
+[data-bs-theme="dark"] .listing-desc,
+[data-bs-theme="dark"] .review-comment-text,
+body.dark-mode .listing-desc,
+body.dark-mode .review-comment-text {
+  color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .custom-divider,
+body.dark-mode .custom-divider {
+  border-top-color: rgba(0, 245, 212, 0.18);
+}
+
+[data-bs-theme="dark"] .custom-textarea,
+body.dark-mode .custom-textarea {
+  background-color: #07080f;
+  border-color: rgba(0, 245, 212, 0.3);
+  color: #f8fafc;
+}
+
+[data-bs-theme="dark"] .custom-textarea:focus,
+body.dark-mode .custom-textarea:focus {
+  border-color: #00f5d4;
+  box-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
+}
+
+[data-bs-theme="dark"] .map-container-box,
+body.dark-mode .map-container-box {
+  border-color: rgba(0, 245, 212, 0.35);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 245, 212, 0.18);
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (SHOW & MAP)
+   ========================================= */
+
+/* Tablets & Small Laptops (<= 991.98px) */
+@media (max-width: 991.98px) {
+  #map {
+    height: 320px;
+  }
+}
+
+/* Mobile Devices (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .listing-show-title {
+    font-size: 1.45rem;
+  }
+
+  .listing-subtitle {
+    font-size: 0.88rem;
+  }
+
+  .custom-show-card,
+  .map-container-box {
+    border-radius: 1rem !important;
+  }
+
+  .custom-panel,
+  .custom-review-card {
+    border-radius: 0.95rem !important;
+  }
+
+  .owner-badge {
+    font-size: 0.82rem;
+    padding: 5px 12px;
+  }
+
+  .price-pill {
+    font-size: 0.95rem;
+    padding: 5px 13px;
+  }
+
+  .listing-desc,
+  .review-comment-text {
+    font-size: 0.92rem;
+  }
+
+  .custom-textarea {
+    font-size: 0.92rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  #map {
+    height: 260px;
+  }
+}
+
+/* Extra Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  .listing-show-title {
+    font-size: 1.3rem;
+  }
+
+  #map {
+    height: 220px;
+  }
+}

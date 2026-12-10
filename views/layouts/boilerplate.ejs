@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderLust</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23fe424d'/%3E%3Cpath d='M45.2 18.8c1.1 1.1 1.4 2.7.8 4.1L34.7 48.5c-.6 1.4-2 2.3-3.5 2.2-1.5-.1-2.8-1.1-3.2-2.6l-2.9-10.3-10.3-2.9c-1.5-.4-2.5-1.7-2.6-3.2-.1-1.5.8-2.9 2.2-3.5L41.1 18c1.4-.6 3-.3 4.1.8z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.css"
+    integrity="sha512-KOWhIs2d8WrPgR4lTaFgxI35LLOp5PRki/DxQvb7mlP29YZ5iJ5v8tiLWF7JLk5nDBlgPP1gHzw96cZ77oD7zQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/css/rating.css" />
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css" rel="stylesheet" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
+  <link rel="stylesheet" href="/css/map.css" />
+  <link rel="stylesheet" href="/css/show.css" />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/footer.css" />
+  <link rel="stylesheet" href="/css/index.css" />
+  <link rel="stylesheet" href="/css/category.css" />
+  <link rel="stylesheet" href="/css/search.css" />
+  <link rel="stylesheet" href="/css/loader.css" />
+  <link rel="stylesheet" href="/css/password.css" />
+  <link rel="stylesheet" href="/css/profile.css" />
+</head>
+
+<body>
+  <!-- Brand-Matched Profile Switch & Avatar Loader -->
+  <div class="listing-loader-overlay d-none" id="profileSwitchLoader" role="status" aria-live="polite"
+    aria-hidden="true">
+    <div class="listing-loader-card text-center">
+      <div class="wanderlust-logo-loader mx-auto mb-3">
+        <span class="loader-pulse-ring"></span>
+        <span class="loader-orbit-ring"></span>
+        <span class="loader-brand-core">
+          <i class="fa-solid fa-location-arrow"></i>
+        </span>
+      </div>
+      <h6 class="section-heading mb-1" id="profileLoaderTitle">Loading Profile</h6>
+      <p class="listing-subtitle mb-0" id="profileLoaderSubtitle">Fetching your account &amp; hosted stays...</p>
+    </div>
+  </div>
+  <%- include("../includes/navbar.ejs") %>
+
+    <div class="container-fluid px-4">
+      <%- include("../includes/flash.ejs") %> <%- body %>
+    </div>
+
+    <%- include("../includes/footer.ejs") %>
+
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+      <script src="/js/script.js"></script>
+      <script src="/js/alert.js"></script>
+      <script src="/js/theme.js"></script>
+      <script src="/js/category.js"></script>
+      <script src="/js/profile.js"></script>
+      <script src="/js/search.js"></script>
+      <script src="/js/scroll.js"></script>
+      <script src="/js/loader.js"></script>
+      <script src="/js/navbar.js"></script>
+      <script src="/js/password.js"></script>
+</body>
+
+</html>

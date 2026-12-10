@@ -1,0 +1,127 @@
+/* =========================================
+   FORM INPUTS & IMAGE PREVIEW (BRIGHT MODE)
+   ========================================= */
+.custom-label {
+  color: #334155;
+  font-size: 0.92rem;
+}
+
+.custom-input {
+  border-radius: 0.85rem;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  padding: 0.65rem 1rem;
+  background-color: #ffffff;
+  color: #0f172a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.custom-input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.image-preview-wrapper {
+  display: inline-block;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.edit-preview-img {
+  max-height: 190px;
+  width: auto;
+  max-width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================
+   FORM INPUTS & PREVIEW (NEON DARK MODE)
+   ========================================= */
+[data-bs-theme="dark"] .custom-label,
+body.dark-mode .custom-label {
+  color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .custom-input,
+body.dark-mode .custom-input {
+  background-color: #07080f;
+  border-color: rgba(0, 245, 212, 0.3);
+  color: #f8fafc;
+}
+
+[data-bs-theme="dark"] .custom-input:focus,
+body.dark-mode .custom-input:focus {
+  border-color: #00f5d4;
+  box-shadow: 0 0 12px rgba(0, 245, 212, 0.35);
+}
+
+/* File upload button styling in Neon Dark Mode */
+[data-bs-theme="dark"] .custom-input[type="file"]::file-selector-button,
+body.dark-mode .custom-input[type="file"]::file-selector-button {
+  background-color: rgba(0, 245, 212, 0.14);
+  color: #00f5d4;
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  margin-right: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+[data-bs-theme="dark"] .custom-input[type="file"]::file-selector-button:hover,
+body.dark-mode .custom-input[type="file"]::file-selector-button:hover {
+  background-color: rgba(0, 245, 212, 0.25);
+}
+
+[data-bs-theme="dark"] .image-preview-wrapper,
+body.dark-mode .image-preview-wrapper {
+  border-color: rgba(0, 245, 212, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 14px rgba(0, 245, 212, 0.18);
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (FORMS & PREVIEW)
+   ========================================= */
+
+/* Mobile Devices (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .custom-label {
+    font-size: 0.88rem;
+  }
+
+  .custom-input {
+    padding: 0.58rem 0.85rem;
+    font-size: 0.94rem;
+    border-radius: 0.75rem;
+  }
+
+  .image-preview-wrapper {
+    display: block;
+    width: 100%;
+    border-radius: 0.85rem;
+  }
+
+  .edit-preview-img {
+    width: 100%;
+    max-height: 170px;
+  }
+}
+
+/* Extra Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  .custom-input {
+    padding: 0.52rem 0.78rem;
+    font-size: 0.9rem;
+  }
+
+  .custom-input[type="file"]::file-selector-button {
+    padding: 0.28rem 0.65rem;
+    margin-right: 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .edit-preview-img {
+    max-height: 150px;
+  }
+}

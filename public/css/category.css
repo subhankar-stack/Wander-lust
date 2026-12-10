@@ -1,0 +1,333 @@
+/* =========================================
+   SLIDE-OUT SIDEBAR & TRIGGER BUTTON
+   ========================================= */
+.category-trigger-btn {
+  border-radius: 999px !important;
+  padding: 0.52rem 1.25rem !important;
+  gap: 10px !important;
+}
+
+.active-filter-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: #ff1e56;
+  color: #ffffff;
+}
+
+/* Dimmed Backdrop Overlay */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.sidebar-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Slide-Out Left Drawer */
+.category-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  max-width: 82vw;
+  z-index: 1050;
+  padding: 1.25rem 1rem;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.12);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.category-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header-icon {
+  color: #ff1e56;
+  font-size: 0.95rem;
+}
+
+.sidebar-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0f172a;
+}
+
+.drawer-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: transparent;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.drawer-close-btn:hover {
+  background-color: rgba(255, 30, 86, 0.1);
+  color: #ff1e56;
+}
+
+.category-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.category-pill-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-pill-item i {
+  width: 18px;
+  text-align: center;
+  font-size: 0.96rem;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.category-pill-item:hover {
+  color: #0f172a;
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateX(4px);
+}
+
+.category-pill-item.active {
+  background-color: #ff1e56;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(255, 30, 86, 0.35);
+}
+
+/* =========================================
+   MULTI-CATEGORY PILL CHECKBOXES (NEW / EDIT FORMS)
+   ========================================= */
+.multi-category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-select-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.category-select-chip:hover {
+  border-color: #fe424d;
+  color: #0f172a;
+  background-color: rgba(254, 66, 77, 0.05);
+}
+
+.btn-check:checked + .category-select-chip {
+  background-color: #ff1e56;
+  border-color: #ff1e56;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(255, 30, 86, 0.32);
+}
+
+/* =========================================
+   NEON DARK MODE OVERRIDES FOR DRAWER & CHIPS
+   ========================================= */
+[data-bs-theme="dark"] .active-filter-badge,
+body.dark-mode .active-filter-badge {
+  background-color: #00d8f5;
+  color: #050811;
+  box-shadow: 0 0 10px rgba(0, 216, 245, 0.55);
+}
+
+[data-bs-theme="dark"] .sidebar-backdrop,
+body.dark-mode .sidebar-backdrop {
+  background-color: rgba(3, 5, 10, 0.7);
+}
+
+[data-bs-theme="dark"] .category-drawer,
+body.dark-mode .category-drawer {
+  background-color: rgba(13, 16, 29, 0.96);
+  border-right: 1px solid rgba(0, 245, 212, 0.25);
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 245, 212, 0.12);
+}
+
+[data-bs-theme="dark"] .drawer-header-icon,
+[data-bs-theme="dark"] .sidebar-title,
+body.dark-mode .drawer-header-icon,
+body.dark-mode .sidebar-title {
+  color: #00f5d4;
+}
+
+[data-bs-theme="dark"] .drawer-close-btn,
+body.dark-mode .drawer-close-btn {
+  border-color: rgba(0, 245, 212, 0.3);
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .drawer-close-btn:hover,
+body.dark-mode .drawer-close-btn:hover {
+  background-color: rgba(0, 245, 212, 0.15);
+  color: #00f5d4;
+}
+
+[data-bs-theme="dark"] .category-pill-item,
+body.dark-mode .category-pill-item {
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .category-pill-item:hover,
+body.dark-mode .category-pill-item:hover {
+  color: #f8fafc;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-bs-theme="dark"] .category-pill-item.active,
+body.dark-mode .category-pill-item.active {
+  background-color: #00d8f5;
+  color: #050811;
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(0, 216, 245, 0.65), 0 0 28px rgba(0, 216, 245, 0.3);
+}
+
+[data-bs-theme="dark"] .category-select-chip,
+body.dark-mode .category-select-chip {
+  background-color: #07080f;
+  border-color: rgba(0, 245, 212, 0.3);
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .category-select-chip:hover,
+body.dark-mode .category-select-chip:hover {
+  border-color: #00f5d4;
+  color: #f8fafc;
+  background-color: rgba(0, 245, 212, 0.08);
+}
+
+[data-bs-theme="dark"] .btn-check:checked + .category-select-chip,
+body.dark-mode .btn-check:checked + .category-select-chip {
+  background-color: #00d8f5;
+  border-color: #00d8f5;
+  color: #050811;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(0, 216, 245, 0.6);
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (DRAWER, TRIGGER & CHIPS)
+   ========================================= */
+
+/* Mobile Devices (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .category-trigger-btn {
+    padding: 0.45rem 1rem !important;
+    font-size: 0.88rem !important;
+    gap: 8px !important;
+  }
+
+  .active-filter-badge {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+  }
+
+  .category-drawer {
+    width: 255px;
+    max-width: 85vw;
+    padding: 1rem 0.85rem;
+  }
+
+  .category-pill-item {
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    gap: 10px;
+  }
+
+  .category-pill-item:hover {
+    transform: none;
+  }
+
+  .multi-category-grid {
+    gap: 6px;
+  }
+
+  .category-select-chip {
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    gap: 6px;
+  }
+}
+
+/* Extra Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  .category-trigger-btn {
+    width: 100%;
+    justify-content: center !important;
+  }
+
+  .category-drawer {
+    width: 240px;
+    max-width: 88vw;
+    padding: 0.9rem 0.75rem;
+  }
+
+  .sidebar-title {
+    font-size: 0.8rem;
+  }
+
+  .drawer-close-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .category-pill-item {
+    padding: 8px 11px;
+    font-size: 0.85rem;
+  }
+
+  .category-select-chip {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+}

@@ -1,0 +1,107 @@
+/* Base styles (Mobile-first: < 576px) */
+.profile-avatar-wrapper {
+  position: relative;
+  width: 92px;
+  height: 92px;
+}
+
+.profile-avatar-img,
+.profile-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00e5c3;
+}
+
+.profile-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #161d2f, #232e47);
+  user-select: none;
+}
+
+.avatar-camera-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #fe424d;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  cursor: pointer;
+  border: 2px solid #0d1117;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.avatar-camera-badge:hover {
+  transform: scale(1.08);
+  background-color: #e63540;
+}
+
+/* Compact mobile screens (< 400px) */
+@media (max-width: 400px) {
+  .profile-avatar-wrapper {
+    width: 82px;
+    height: 82px;
+  }
+
+  .profile-avatar-fallback {
+    font-size: 1.85rem;
+  }
+
+  #avatarInput.custom-input {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+/* Tablets & standard viewports (>= 576px) */
+@media (min-width: 576px) {
+  .profile-avatar-wrapper {
+    width: 110px;
+    height: 110px;
+  }
+
+  .profile-avatar-fallback {
+    font-size: 2.5rem;
+  }
+
+  .avatar-camera-badge {
+    bottom: 2px;
+    right: 2px;
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Desktop sidebar layout (>= 1200px, matches Bootstrap col-xl-4) */
+@media (min-width: 1200px) {
+  .profile-avatar-wrapper {
+    width: 124px;
+    height: 124px;
+  }
+
+  .profile-avatar-fallback {
+    font-size: 2.85rem;
+  }
+
+  .avatar-camera-badge {
+    bottom: 3px;
+    right: 3px;
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+}

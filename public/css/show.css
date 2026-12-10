@@ -1,0 +1,400 @@
+/* =========================================
+   SHOW PAGE (BRIGHT MODE DEFAULT)
+   ========================================= */
+.listing-show-title {
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.4px;
+  margin-bottom: 4px;
+}
+
+.listing-subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.custom-show-card {
+  --bs-card-bg: #ffffff;
+  --bs-card-border-color: rgba(0, 0, 0, 0.08);
+  background-color: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 1.25rem !important;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.show-img {
+  height: 360px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0 !important;
+}
+
+.owner-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 0.88rem;
+}
+
+.price-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background-color: rgba(254, 66, 77, 0.1);
+  color: #fe424d;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.listing-desc {
+  color: #334155;
+  line-height: 1.65;
+  font-size: 0.98rem;
+}
+
+.custom-divider {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Review Form & Cards */
+.custom-panel,
+.custom-review-card {
+  --bs-card-bg: #ffffff;
+  --bs-card-border-color: rgba(0, 0, 0, 0.08);
+  background-color: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 1.15rem !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.custom-textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-radius: 0.85rem !important;
+  border: 1px solid rgba(0, 0, 0, 0.14) !important;
+  padding: 0.75rem 1rem;
+}
+
+.custom-textarea:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+}
+
+/* Map Frame */
+.map-container-box {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+#map {
+  height: 380px;
+  width: 100%;
+}
+
+/* =========================================
+   BUTTONS (EXACT IMAGE SIZE & ROUNDED SHAPE)
+   ========================================= */
+.pill-btn,
+.navbar-nav .nav-link.pill-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 0.55rem 1.45rem !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  font-size: 0.96rem !important;
+  line-height: 1.25 !important;
+  min-width: 108px !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease !important;
+}
+
+/* Smaller variant for Review Delete buttons */
+.btn-sm.pill-btn {
+  padding: 0.38rem 0.95rem !important;
+  font-size: 0.85rem !important;
+  min-width: auto !important;
+  border-radius: 8px !important;
+}
+
+/* Solid Rose-Pink Edit / Login Button */
+.pill-btn-primary {
+  background: #ff1e56 !important;
+  background-color: #ff1e56 !important;
+  border: 1.5px solid #ff1e56 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(255, 30, 86, 0.35) !important;
+}
+
+.pill-btn-primary:hover {
+  background: #e6174b !important;
+  background-color: #e6174b !important;
+  border-color: #e6174b !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 30, 86, 0.45) !important;
+}
+
+/* Ghost Button (Sign Up / Submit Review / Cancel) */
+.pill-btn-ghost {
+  background-color: transparent !important;
+  color: #0f172a !important;
+  border: 1.5px solid rgba(0, 0, 0, 0.16) !important;
+}
+
+.pill-btn-ghost:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  color: #0f172a !important;
+}
+
+/* Outlined Rose-Pink Delete / Logout Button */
+.pill-btn-danger,
+.navbar-nav .nav-link.pill-btn-danger {
+  background-color: #ffffff !important;
+  color: #ff1e56 !important;
+  border: 1.5px solid rgba(255, 30, 86, 0.45) !important;
+}
+
+.pill-btn-danger:hover,
+.navbar-nav .nav-link.pill-btn-danger:hover {
+  background-color: #ff1e56 !important;
+  border-color: #ff1e56 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(255, 30, 86, 0.3) !important;
+}
+
+/* =========================================
+   NEON DARK MODE OVERRIDES (SHOW & BUTTONS)
+   ========================================= */
+[data-bs-theme="dark"] .listing-show-title,
+[data-bs-theme="dark"] .section-heading,
+body.dark-mode .listing-show-title,
+body.dark-mode .section-heading {
+  color: #f8fafc;
+  text-shadow: 0 0 12px rgba(0, 245, 212, 0.3);
+}
+
+[data-bs-theme="dark"] .listing-subtitle,
+body.dark-mode .listing-subtitle {
+  color: #00f5d4;
+}
+
+[data-bs-theme="dark"] .custom-show-card,
+[data-bs-theme="dark"] .custom-panel,
+[data-bs-theme="dark"] .custom-review-card,
+body.dark-mode .custom-show-card,
+body.dark-mode .custom-panel,
+body.dark-mode .custom-review-card {
+  --bs-card-bg: #0d101d;
+  --bs-card-border-color: rgba(0, 245, 212, 0.22);
+  background-color: #0d101d !important;
+  border-color: rgba(0, 245, 212, 0.22) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 245, 212, 0.1);
+}
+
+[data-bs-theme="dark"] .owner-badge,
+body.dark-mode .owner-badge {
+  background-color: rgba(0, 245, 212, 0.1);
+  border: 1px solid rgba(0, 245, 212, 0.3);
+  color: #00f5d4;
+}
+
+[data-bs-theme="dark"] .price-pill,
+body.dark-mode .price-pill {
+  background-color: rgba(255, 42, 109, 0.14);
+  border: 1px solid rgba(255, 42, 109, 0.45);
+  color: #ff2a6d;
+  box-shadow: 0 0 12px rgba(255, 42, 109, 0.25);
+}
+
+[data-bs-theme="dark"] .listing-desc,
+[data-bs-theme="dark"] .review-comment-text,
+body.dark-mode .listing-desc,
+body.dark-mode .review-comment-text {
+  color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .custom-divider,
+body.dark-mode .custom-divider {
+  border-top-color: rgba(0, 245, 212, 0.18);
+}
+
+[data-bs-theme="dark"] .custom-textarea,
+body.dark-mode .custom-textarea {
+  background-color: #07080f !important;
+  border-color: rgba(0, 245, 212, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+[data-bs-theme="dark"] .custom-textarea:focus,
+body.dark-mode .custom-textarea:focus {
+  border-color: #00f5d4 !important;
+  box-shadow: 0 0 12px rgba(0, 245, 212, 0.35) !important;
+}
+
+[data-bs-theme="dark"] .map-container-box,
+body.dark-mode .map-container-box {
+  border-color: rgba(0, 245, 212, 0.35);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(0, 245, 212, 0.18);
+}
+
+[data-bs-theme="dark"] .pill-btn-primary,
+body.dark-mode .pill-btn-primary {
+  background: linear-gradient(135deg, #ff2a6d, #ff0055) !important;
+  border: 1.5px solid rgba(255, 42, 109, 0.7) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(255, 42, 109, 0.55) !important;
+}
+
+[data-bs-theme="dark"] .pill-btn-primary:hover,
+body.dark-mode .pill-btn-primary:hover {
+  box-shadow: 0 0 24px rgba(255, 42, 109, 0.85) !important;
+  transform: translateY(-1px);
+}
+
+[data-bs-theme="dark"] .pill-btn-ghost,
+body.dark-mode .pill-btn-ghost {
+  color: #00f5d4 !important;
+  border-color: rgba(0, 245, 212, 0.45) !important;
+}
+
+[data-bs-theme="dark"] .pill-btn-ghost:hover,
+body.dark-mode .pill-btn-ghost:hover {
+  background-color: rgba(0, 245, 212, 0.15) !important;
+}
+
+[data-bs-theme="dark"] .pill-btn-danger,
+[data-bs-theme="dark"] .navbar-nav .nav-link.pill-btn-danger,
+body.dark-mode .pill-btn-danger,
+body.dark-mode .navbar-nav .nav-link.pill-btn-danger {
+  background-color: transparent !important;
+  color: #ff2a6d !important;
+  border: 1.5px solid rgba(255, 42, 109, 0.55) !important;
+  box-shadow: 0 0 10px rgba(255, 42, 109, 0.18) !important;
+}
+
+[data-bs-theme="dark"] .pill-btn-danger:hover,
+[data-bs-theme="dark"] .navbar-nav .nav-link.pill-btn-danger:hover,
+body.dark-mode .pill-btn-danger:hover,
+body.dark-mode .navbar-nav .nav-link.pill-btn-danger:hover {
+  background-color: #ff2a6d !important;
+  border-color: #ff2a6d !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(255, 42, 109, 0.75) !important;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (SHOW & BUTTONS)
+   ========================================= */
+
+/* Tablets & Small Laptops (<= 991.98px) */
+@media (max-width: 991.98px) {
+  .show-img {
+    height: 300px;
+  }
+
+  #map {
+    height: 320px;
+  }
+}
+
+/* Mobile Devices (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .listing-show-title {
+    font-size: 1.45rem;
+  }
+
+  .listing-subtitle {
+    font-size: 0.88rem;
+  }
+
+  .custom-show-card {
+    border-radius: 1rem !important;
+  }
+
+  .show-img {
+    height: 240px;
+  }
+
+  .owner-badge {
+    font-size: 0.82rem;
+    padding: 5px 12px;
+  }
+
+  .price-pill {
+    font-size: 0.96rem;
+    padding: 5px 14px;
+  }
+
+  .listing-desc {
+    font-size: 0.93rem;
+  }
+
+  .custom-panel,
+  .custom-review-card {
+    border-radius: 1rem !important;
+  }
+
+  .map-container-box {
+    border-radius: 1rem;
+  }
+
+  #map {
+    height: 260px;
+  }
+
+  /* Responsive Action Buttons */
+  .pill-btn,
+  .navbar-nav .nav-link.pill-btn {
+    padding: 0.48rem 1.15rem !important;
+    font-size: 0.9rem !important;
+    min-width: 96px !important;
+  }
+
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .btns .pill-btn,
+  .btns form {
+    flex: 1 1 auto;
+  }
+
+  .btns form .pill-btn {
+    width: 100%;
+  }
+}
+
+/* Extra Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  .listing-show-title {
+    font-size: 1.3rem;
+  }
+
+  .show-img {
+    height: 205px;
+  }
+
+  #map {
+    height: 220px;
+  }
+
+  .pill-btn,
+  .navbar-nav .nav-link.pill-btn {
+    padding: 0.45rem 1rem !important;
+    font-size: 0.86rem !important;
+    min-width: 88px !important;
+  }
+}

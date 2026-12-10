@@ -1,0 +1,266 @@
+/* =========================================
+   NAVBAR OVAL SEARCH BAR (BRIGHT & NEON DARK)
+   ========================================= */
+.custom-navbar {
+  min-height: 4.5rem;
+  height: auto !important;
+}
+
+.navbar-search-form {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 680px;
+  min-width: 220px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  transition: max-width 0.25s ease, padding 0.25s ease;
+}
+
+.navbar-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 5px 4px 14px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.navbar-search-pill:focus-within {
+  border-color: #fe424d;
+  box-shadow: 0 4px 16px rgba(254, 66, 77, 0.2);
+}
+
+.search-leading-icon {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.navbar-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.navbar-search-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Remove default browser search cancel icon */
+.navbar-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-clear-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.07);
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-clear-btn:hover {
+  background-color: rgba(254, 66, 77, 0.14);
+  color: #fe424d;
+}
+
+.navbar-search-submit {
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: none;
+  background-color: #fe424d;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(254, 66, 77, 0.3);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-search-submit:hover {
+  background-color: #e63946;
+  transform: scale(1.03);
+}
+
+/* =========================================
+   NEON DARK MODE OVERRIDES FOR SEARCH BAR
+   ========================================= */
+[data-bs-theme="dark"] .navbar-search-pill,
+body.dark-mode .navbar-search-pill {
+  background-color: #0d101d;
+  border-color: rgba(0, 245, 212, 0.3);
+  box-shadow: 0 0 12px rgba(0, 245, 212, 0.12);
+}
+
+[data-bs-theme="dark"] .navbar-search-pill:focus-within,
+body.dark-mode .navbar-search-pill:focus-within {
+  border-color: #00f5d4;
+  box-shadow: 0 0 18px rgba(0, 245, 212, 0.42);
+}
+
+[data-bs-theme="dark"] .search-leading-icon,
+body.dark-mode .search-leading-icon {
+  color: #00f5d4;
+}
+
+[data-bs-theme="dark"] .navbar-search-input,
+body.dark-mode .navbar-search-input {
+  color: #f8fafc;
+}
+
+[data-bs-theme="dark"] .navbar-search-input::placeholder,
+body.dark-mode .navbar-search-input::placeholder {
+  color: #64748b;
+}
+
+[data-bs-theme="dark"] .search-clear-btn,
+body.dark-mode .search-clear-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .search-clear-btn:hover,
+body.dark-mode .search-clear-btn:hover {
+  background-color: rgba(0, 245, 212, 0.18);
+  color: #00f5d4;
+}
+
+[data-bs-theme="dark"] .navbar-search-submit,
+body.dark-mode .navbar-search-submit {
+  background: linear-gradient(135deg, #ff2a6d, #ff0055);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 42, 109, 0.55);
+}
+
+[data-bs-theme="dark"] .navbar-search-submit:hover,
+body.dark-mode .navbar-search-submit:hover {
+  box-shadow: 0 0 20px rgba(255, 42, 109, 0.85);
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES (SEARCH BAR)
+   ========================================= */
+
+/* Wide Desktop / Large Laptop (>= 1400px) */
+@media (min-width: 1400px) {
+  .navbar-search-form {
+    max-width: 780px;
+  }
+}
+
+/* Standard Laptop (992px - 1199.98px) */
+@media (max-width: 1199.98px) and (min-width: 992px) {
+  .navbar-search-form {
+    max-width: 520px;
+    padding: 0 0.85rem;
+  }
+}
+
+/* Medium Tablets / Compact Desktop (768px - 991.98px) */
+@media (max-width: 991.98px) and (min-width: 768px) {
+  .navbar-search-form {
+    max-width: 310px;
+    min-width: 170px;
+    padding: 0 0.5rem;
+  }
+
+  .navbar-search-pill {
+    padding: 3px 4px 3px 10px;
+    gap: 6px;
+  }
+
+  .search-leading-icon {
+    display: none;
+  }
+
+  .navbar-search-input {
+    font-size: 0.84rem;
+  }
+
+  .navbar-search-submit {
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Mobile Dropdown Menu (<= 767.98px) */
+@media (max-width: 767.98px) {
+  .navbar-search-form {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0.6rem 0;
+  }
+
+  .navbar-search-pill {
+    width: 100%;
+    padding: 5px 6px 5px 14px;
+  }
+
+  .search-leading-icon {
+    display: inline-block;
+  }
+
+  .navbar-search-input {
+    font-size: 0.92rem;
+  }
+
+  .navbar-search-submit {
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Extra Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  .navbar-search-pill {
+    padding: 4px 5px 4px 10px;
+    gap: 5px;
+  }
+
+  .search-leading-icon {
+    display: none;
+  }
+
+  .navbar-search-input {
+    font-size: 0.85rem;
+    padding-left: 4px;
+  }
+
+  .navbar-search-submit {
+    width: 32px;
+    height: 32px;
+  }
+}
