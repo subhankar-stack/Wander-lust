@@ -235,3 +235,185 @@ document.addEventListener("change", (e) => {
     });
   });
 })();
+
+// =========================================
+// 5. GLOBAL LOADER FOR ALL REMAINING PAGES & FORMS
+// =========================================
+(() => {
+  "use strict";
+
+  const FORMS_WITH_OWN_LOADER = new Set([
+    "newListingForm",
+    "editListingForm",
+    "avatarUploadForm",
+    "avatarRemoveForm",
+  ]);
+
+  const isDedicatedLoaderVisible = () => {
+    return ["listingSubmitLoader", "editSubmitLoader", "profileSwitchLoader"].some(
+      (id) => {
+        const el = document.getElementById(id);
+        return el && !el.classList.contains("d-none");
+      }
+    );
+  };
+
+  let fallbackTimer = null;
+
+  const getMessageForPath = (pathname) => {
+    if (pathname === "/listings/new") {
+      return ["Opening Host Studio", "Preparing listing creation form..."];
+    }
+    if (/^\/listings\/[^/]+\/edit/.test(pathname)) {
+      return ["Loading Editor", "Fetching listing details..."];
+    }
+    if (/^\/listings\/[^/]+/.test(pathname)) {
+      return ["Loading Stay", "Fetching photos, reviews & map..."];
+    }
+    if (pathname.startsWith("/listings")) {
+      return ["Exploring Stays", "Discovering curated getaways..."];
+    }
+    if (pathname === "/login") {
+      return ["Opening Login", "Preparing sign-in..."];
+    }
+    if (pathname === "/signup") {
+      return ["Opening Sign Up", "Preparing your WanderLust account..."];
+    }
+    if (pathname === "/logout") {
+      return ["Signing Out", "Closing your session safely..."];
+    }
+    return ["Loading WanderLust", "Preparing your next destination..."];
+  };
+
+  const getMessageForForm = (form) => {
+    const action = form.getAttribute("action") || "";
+    if (form.id === "navbarSearchForm" || action.includes("/listings")) {
+      return ["Searching Stays", "Finding matching destinations..."];
+    }
+    if (action.includes("/reviews")) {
+      return ["Posting Review", "Saving your feedback..."];
+    }
+    if (action.includes("_method=DELETE")) {
+      return ["Deleting", "Removing item..."];
+    }
+    if (action.includes("/login")) {
+      return ["Signing In", "Verifying your credentials..."];
+    }
+    if (action.includes("/signup")) {
+      return ["Creating Account", "Setting up your WanderLust profile..."];
+    }
+    return ["Processing", "Please wait a moment..."];
+  };
+
+  const showGlobalLoader = (title, subtitle) => {
+    if (isDedicatedLoaderVisible()) return;
+
+    const loader = document.getElementById("globalPageLoader");
+    if (!loader) return;
+
+    const titleEl = document.getElementById("globalLoaderTitle");
+    const subEl = document.getElementById("globalLoaderSubtitle");
+    if (titleEl) titleEl.textContent = title;
+    if (subEl) subEl.textContent = subtitle;
+
+    // Close open mobile sheets or category drawer before showing overlay
+    ["mobileAccountSheet", "mobileCategorySheet", "mobileSheetBackdrop", "sidebarBackdrop"].forEach(
+      (id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("show");
+      }
+    );
+    const categoryDrawer = document.getElementById("categoryDrawer");
+    if (categoryDrawer) categoryDrawer.classList.remove("open");
+
+    loader.classList.remove("d-none");
+    loader.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    clearTimeout(fallbackTimer);
+    fallbackTimer = setTimeout(hideGlobalLoader, 15000);
+  };
+
+  const hideGlobalLoader = () => {
+    clearTimeout(fallbackTimer);
+    const loader = document.getElementById("globalPageLoader");
+    if (loader) {
+      loader.classList.add("d-none");
+      loader.setAttribute("aria-hidden", "true");
+    }
+    if (!isDedicatedLoaderVisible()) {
+      document.body.style.overflow = "";
+    }
+  };
+
+  // Trigger on every internal page link (excluding /profile which uses its own loader)
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+
+    if (
+      e.defaultPrevented ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey ||
+      e.altKey ||
+      e.button !== 0 ||
+      link.target === "_blank" ||
+      link.hasAttribute("download") ||
+      link.hasAttribute("data-bs-toggle") ||
+      link.hasAttribute("data-no-global-loader")
+    ) {
+      return;
+    }
+
+    const rawHref = link.getAttribute("href");
+    if (
+      !rawHref ||
+      rawHref.startsWith("#") ||
+      rawHref.startsWith("javascript:") ||
+      rawHref.startsWith("mailto:") ||
+      rawHref.startsWith("tel:")
+    ) {
+      return;
+    }
+
+    let targetUrl;
+    try {
+      targetUrl = new URL(link.href, window.location.origin);
+    } catch {
+      return;
+    }
+
+    if (targetUrl.origin !== window.location.origin) return;
+    if (targetUrl.pathname === "/profile" || targetUrl.pathname === "/profile/") return;
+    if (
+      targetUrl.pathname === window.location.pathname &&
+      targetUrl.search === window.location.search
+    ) {
+      return;
+    }
+
+    const [title, subtitle] = getMessageForPath(targetUrl.pathname);
+    showGlobalLoader(title, subtitle);
+  });
+
+  // Trigger on every remaining valid form submission
+  document.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement) || e.defaultPrevented) return;
+    if (
+      FORMS_WITH_OWN_LOADER.has(form.id) ||
+      form.hasAttribute("data-no-global-loader")
+    ) {
+      return;
+    }
+
+    if (!form.checkValidity()) return;
+
+    const [title, subtitle] = getMessageForForm(form);
+    showGlobalLoader(title, subtitle);
+  });
+
+  // Reset on browser Back/Forward navigation
+  window.addEventListener("pageshow", hideGlobalLoader);
+})();
